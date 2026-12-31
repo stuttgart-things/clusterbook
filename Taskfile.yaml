@@ -64,7 +64,7 @@ tasks:
     desc: Build client
     deps: [proto]
     cmds:
-      - dagger call -m ~/projects/dagger/go ko-build --src ./tests/client --token=env:GITHUB_TOKEN --repo "ghcr.io/{{ .ORGA_NAME }}/{{ .PROJECT_NAME }}-client" --progress plain
+      - dagger call -m github.com/stuttgart-things/dagger/go@v1.1.0 ko-build --src ./tests/client --token=env://GITHUB_TOKEN --repo "ghcr.io/{{ .ORGA_NAME }}/{{ .PROJECT_NAME }}-client" --progress plain
 
   run-client:
     desc: Run
@@ -89,7 +89,7 @@ tasks:
         BUILD_IMAGE=$(ko build {{ .MODULE }} --image-label org.opencontainers.image.source=https://github.com/stuttgart-things/clusterbook --push)
         VERSION={{ .VERSION }}
         echo ${BUILD_IMAGE}
-        dagger call -m github.com/jpadams/daggerverse/trivy@v0.3.0 scan-image --image-ref ${BUILD_IMAGE}
+        dagger call -m github.com/stuttgart-things/dagger/trivy@v1.1.0 scan-image --image-ref ${BUILD_IMAGE} contents
 
         # BUILD FOR RELEASE
         {{ if eq .RELEASE "true" }}
@@ -123,12 +123,12 @@ tasks:
   dagger-lint:
     desc: Lint Golang w/ dagger
     cmds:
-      - dagger -m github.com/purpleclay/daggerverse/golang@1190a20046659b68001a6e16cd5c12fab960b216 call  --src . lint
+      - dagger call -m github.com/stuttgart-things/dagger/go@v1.1.0 lint --src .
 
   dagger-build:
     desc: Build Golang w/ dagger
     cmds:
-      - dagger call -m github.com/felipecruz91/daggerverse/go build --source . --goVersion 1.23.1 -o build/
+      - dagger call -m github.com/stuttgart-things/dagger/go@v1.1.0 build-binary --src . export --path build/
 
   test:
     desc: Test code
