@@ -289,28 +289,28 @@ retry the call.
 
 <details><summary>DAGGER MODULE</summary>
 
-A [Dagger](https://dagger.io) module is available at [stuttgart-things/dagger/clusterbook](https://github.com/stuttgart-things/dagger) for pipeline integration.
+A [Dagger](https://dagger.io) module is available at [stuttgart-things/dagger/clusterbook](https://github.com/stuttgart-things/dagger) for pipeline integration. It needs Dagger 1.0 or later.
 
 ```bash
 # List all networks
-dagger call list-networks --server="clusterbook.example.com:8080"
+dagger call -m github.com/stuttgart-things/dagger/clusterbook@v1.1.0 list-networks --server="clusterbook.example.com:8080"
 
 # Create network from CIDR
-dagger call create-network-from-cidr --server="localhost:8080" --cidr="10.31.105.0/24" --reserved="1"
+dagger call -m github.com/stuttgart-things/dagger/clusterbook@v1.1.0 create-network-from-cidr --server="localhost:8080" --cidr="10.31.105.0/24" --reserved="1"
 
 # Assign IP with DNS
-dagger call assign-ip --server="localhost:8080" --network-key="10.31.103" \
+dagger call -m github.com/stuttgart-things/dagger/clusterbook@v1.1.0 assign-ip --server="localhost:8080" --network-key="10.31.103" \
   --ip="10.31.103.6" --cluster="my-cluster" --status="ASSIGNED" --create-dns
 
 # Reserve the next free IP with DNS (idempotent -- safe to re-run)
-dagger call reserve-ip --server="localhost:8080" --network-key="10.31.103" \
+dagger call -m github.com/stuttgart-things/dagger/clusterbook@v1.1.0 reserve-ip --server="localhost:8080" --network-key="10.31.103" \
   --cluster="my-cluster" --create-dns
 
 # Release IP
-dagger call release-ip --server="localhost:8080" --network-key="10.31.103" --ip="10.31.103.6"
+dagger call -m github.com/stuttgart-things/dagger/clusterbook@v1.1.0 release-ip --server="localhost:8080" --network-key="10.31.103" --ip="10.31.103.6"
 
 # List clusters
-dagger call list-clusters --server="localhost:8080"
+dagger call -m github.com/stuttgart-things/dagger/clusterbook@v1.1.0 list-clusters --server="localhost:8080"
 ```
 
 </details>
