@@ -8,13 +8,13 @@ KCL-based Kubernetes manifests for clusterbook. Renders Namespace, ServiceAccoun
 
 ```bash
 # render with a profile file
-dagger call -m github.com/stuttgart-things/dagger/kcl@v0.82.0 run \
+dagger call -m github.com/stuttgart-things/dagger/kcl@v1.1.0 run \
   --source kcl \
   --parameters-file tests/kcl-deploy-profile.yaml \
   export --path /tmp/rendered-clusterbook.yaml
 
 # render with inline parameters
-dagger call -m github.com/stuttgart-things/dagger/kcl@v0.82.0 run \
+dagger call -m github.com/stuttgart-things/dagger/kcl@v1.1.0 run \
   --source kcl \
   --parameters 'config.image=ghcr.io/stuttgart-things/clusterbook:v1.28.2,config.namespace=clusterbook' \
   export --path /tmp/rendered-clusterbook.yaml
